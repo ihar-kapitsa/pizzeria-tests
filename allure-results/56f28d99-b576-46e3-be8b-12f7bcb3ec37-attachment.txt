@@ -1,0 +1,3 @@
+INFO     browser:browser.py:22 Запуск браузера Chrome
+INFO     AccountActions:account_actions.py:128 Зарегистрирован: test_f12e8fd0@ex.com
+INFO     browser:browser.py:28 Закрытие браузера
