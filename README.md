@@ -17,90 +17,68 @@
 
 ## 2. Стек технологий
 
-| Инструмент | Назначение |
-|---|---|
-| Python 3.x | Язык написания тестов |
-| PyTest | Фреймворк для запуска тестов |
-| Selenium WebDriver | Автоматизация браузера |
-| Allure Report | Визуализация результатов |
-| flake8 | Линтер |
-| logging | Логирование действий |
+- **Python 3.x** — Язык написания тестов
+- **PyTest** — Фреймворк для запуска тестов
+- **Selenium WebDriver** — Автоматизация браузера
+- **Allure Report** — Визуализация результатов
+- **flake8** — Линтер
+- **logging** — Логирование действий
 
 ---
 
 ## 3. Структура проекта
 
-```text
-pizzeria-tests/
-├── actions/                      # PageObject-модели и действия
-│   ├── __init__.py
-│   ├── account_actions.py        # Действия в аккаунте / регистрация
-│   ├── bonus_actions.py          # Бонусная программа
-│   ├── cart_actions.py           # Корзина
-│   ├── checkout_actions.py       # Оформление заказа
-│   ├── main_page_actions.py      # Главная страница и слайдер
-│   ├── menu_actions.py           # Меню и десерты
-│   └── product_actions.py        # Детали пиццы
-├── fixtures/                     # Фикстуры PyTest
-│   ├── __init__.py
-│   └── browser.py                # Настройка драйвера
-├── tests/                        # Тесты
-│   ├── __init__.py
-│   ├── test_account_registration.py
-│   ├── test_bonus_program.py
-│   ├── test_main_page.py
-│   ├── test_menu_and_desserts.py
-│   ├── test_order_placing.py
-│   ├── test_pizza_details_page.py
-│   ├── test_promo_bonus.py
-│   └── test_shopping_cart.py
-├── utils/
-│   ├── __init__.py
-│   └── helpers.py                # Вспомогательные функции
-├── __init__.py
-├── conftest.py                   # Глобальные фикстуры
-├── environment.yml               # Окружение conda
-├── pytest.ini                    # Конфигурация PyTest
-├── setup.cfg                     # Конфигурация линтера (flake8)
-└── README.md
+- `pizzeria-tests/`
+  - `actions/` — PageObject-модели и действия
+    - `account_actions.py` — Действия в аккаунте / регистрация
+    - `bonus_actions.py` — Бонусная программа
+    - `cart_actions.py` — Корзина
+    - `checkout_actions.py` — Оформление заказа
+    - `main_page_actions.py` — Главная страница и слайдер
+    - `menu_actions.py` — Меню и десерты
+    - `product_actions.py` — Детали пиццы
+  - `fixtures/` — Фикстуры PyTest
+    - `browser.py` — Настройка драйвера
+  - `tests/` — Тесты
+    - `test_account_registration.py`
+    - `test_bonus_program.py`
+    - `test_main_page.py`
+    - `test_menu_and_desserts.py`
+    - `test_order_placing.py`
+    - `test_pizza_details_page.py`
+    - `test_promo_bonus.py`
+    - `test_shopping_cart.py`
+  - `utils/` — Вспомогательные модули
+    - `helpers.py` — Вспомогательные функции
+  - `conftest.py` — Глобальные фикстуры
+  - `environment.yml` — Окружение conda
+  - `pytest.ini` — Конфигурация PyTest
+  - `setup.cfg` — Конфигурация линтера (flake8)
+  - `README.md`
 
 ---
 
 ## 4. Установка и запуск
 
 ### 4.1. Клонирование репозитория
-git clone <url-репозитория>
-cd pizzeria-tests
-
-text
+Для клонирования выполните: `git clone <url-репозитория>`, затем перейдите в папку: `cd pizzeria-tests`.
 
 ### 4.2. Создание окружения conda (основной способ)
-conda env create -f environment.yml
-conda activate pizzeria-tests
-
-text
+Выполните: `conda env create -f environment.yml`, затем активируйте: `conda activate pizzeria-tests`.
 
 ### 4.3. Установка зависимостей (если не используете Conda)
-pip install -r requirements.txt
-
-text
+Выполните: `pip install -r requirements.txt`.
 
 ### 4.4. Настройка браузера
 По умолчанию используется **Chrome**. Убедитесь, что установлен ChromeDriver соответствующей версии (или используйте `webdriver-manager`).
 
 ### 4.5. Запуск тестов
-pytest
-pytest tests/test_shopping_cart.py
-pytest -m smoke
-
-text
+Для запуска всех тестов используйте `pytest`. Для запуска конкретного файла: `pytest tests/test_shopping_cart.py`. Для запуска по маркеру: `pytest -m smoke`.
 
 *Конфигурация в `pytest.ini` автоматически применяет флаги: `-v -s --alluredir=allure-results --clean-alluredir`*
 
 ### 4.6. Генерация Allure-отчёта
-allure serve allure-results
-
-text
+Выполните: `allure serve allure-results`.
 
 ---
 
@@ -168,14 +146,12 @@ text
 
 Все баги описаны в файле `bug_reports.xlsx`.
 
-| ID | Описание | Связанные TC |
-|---|---|---|
-| Баг-1 | Кнопка «Подробнее» не сбрасывается на «В корзину» после переключения слайдера | TC-09 |
-| Баг-2 | Кнопки навигации слайдера не отцентрированы вертикально | TC-10 |
-| Баг-3 | Переход на страницу не той пиццы при клике по картинке / некорректное отображение в корзине | TC-11, TC-21, TC-38 |
-| Баг-4 | На странице деталей присутствует лишняя навигация | TC-15 |
-| Баг-5 | Отсутствует уведомление «Корзина обновлена» | TC-32 |
-| Баг-6 | Данные формы заказа не сохраняются при обновлении страницы | TC-58 |
+- **Баг-1**: Кнопка «Подробнее» не сбрасывается на «В корзину» после переключения слайдера (TC-09).
+- **Баг-2**: Кнопки навигации слайдера не отцентрированы вертикально (TC-10).
+- **Баг-3**: Переход на страницу не той пиццы при клике по картинке / некорректное отображение в корзине (TC-11, TC-21, TC-38).
+- **Баг-4**: На странице деталей присутствует лишняя навигация (TC-15).
+- **Баг-5**: Отсутствует уведомление «Корзина обновлена» (TC-32).
+- **Баг-6**: Данные формы заказа не сохраняются при обновлении страницы (TC-58).
 
 ---
 
@@ -186,34 +162,25 @@ text
 - **Консоль**: уровень `INFO`
 - **Файл**: `logs/tests.log`, уровень `DEBUG`
 
-Пример:
-[INFO][2024-01-15 10:23:45,123][tests.test_shopping_cart] Открыта страница корзины
-[DEBUG][2024-01-15 10:23:45,456][actions.cart_actions] Поиск элемента: //button[@id='update-cart']
-
-text
+Пример записи: `[INFO][2024-01-15 10:23:45,123][tests.test_shopping_cart] Открыта страница корзины`.
 
 ---
 
 ## 8. Линтер flake8
 
-Конфигурация находится в файле `setup.cfg`:
-[flake8]
-max-line-length = 100
-exclude = .git,pycache,allure-results,logs,venv,.venv
-ignore = E203, W503
-per-file-ignores = init.py:F401
+Конфигурация находится в файле `setup.cfg` и включает:
+- `max-line-length = 100`
+- `exclude = .git,__pycache__,allure-results,logs,venv,.venv`
+- `ignore = E203, W503`
+- `per-file-ignores = __init__.py:F401`
 
-text
-Запуск:
-flake8 .
-
-text
+Запуск проверки: `flake8 .`
 
 ---
 
 ## 9. Allure Report
 
-Все шаги тестов аннотированы для читаемости отчёта. Пример:
+Все шаги тестов аннотированы для читаемости отчёта. Пример аннотации:
 ```python
 import allure
 
@@ -228,18 +195,3 @@ def test_change_quantity(cart_page):
         cart_page.update_cart()
     with allure.step("Проверить количество"):
         assert cart_page.get_quantity() == 3
-Запуск отчёта:
-
-text
-allure serve allure-results
-10. Критерии качества
-☑ Тест-кейсы оформлены в таблице (test_cases.xlsx) и воспроизводимы.
-☑ Каждый тест атомарен и тестирует конкретный функционал.
-☑ Все тесты успешно запускаются и проходят.
-☑ Тесты можно запускать многократно (идемпотентность).
-☑ Код читаемый, используется PageObject.
-☑ Локаторы эффективные, без абсолютных путей.
-☑ Allure-отчёт генерируется и читаем.
-☑ flake8 проходит успешно.
-☑ Логирование настроено корректно.
-☑ Баг-репорты оформлены понятно.
