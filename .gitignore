@@ -1,1 +1,6 @@
--e ".idea/\n__pycache__/\nvenv/\n.venv/\nallure-results/\nlogs/" 
+.idea/
+__pycache__/
+venv/
+.venv/
+allure-results/
+logs/
