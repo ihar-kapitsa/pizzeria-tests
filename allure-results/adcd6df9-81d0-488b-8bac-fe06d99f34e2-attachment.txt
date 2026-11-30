@@ -1,0 +1,2 @@
+INFO     browser:browser.py:22 Запуск браузера Chrome
+INFO     browser:browser.py:28 Закрытие браузера

@@ -1,0 +1,1 @@
+-e ".idea/\n__pycache__/\nvenv/\n.venv/\nallure-results/\nlogs/" 

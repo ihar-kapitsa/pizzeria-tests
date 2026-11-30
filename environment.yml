@@ -1,0 +1,14 @@
+name: pizzeria_tests
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+    - selenium==4.15.2
+    - webdriver-manager==4.0.1
+    - pytest==7.4.3
+    - allure-pytest==2.13.2
+    - flake8==6.1.0
+    - pytest-rerunfailures==13.0
